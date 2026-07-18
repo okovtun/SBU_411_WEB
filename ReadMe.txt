@@ -1,4 +1,5 @@
-﻿https://www.youtube.com/playlist?list=PLYbntok_0UxA
+﻿https://github.com/okovtun/SBU_411_WEB.git
+https://www.youtube.com/playlist?list=PLYbntok_0UxA
 
 Спецсимволы:
 https://htmlbook.ru/samhtml/tekst/spetssimvoly
