@@ -12,6 +12,9 @@ Tags reference:
 https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements
 
 TODO:
+1. Сверстать таблицу Менделеева;
+
+DONE:
 1. Допилить оглавление;
 2. Доделать ссылки в оглавлении;
 3. По возможности, применить картинку к маркированному списку;
