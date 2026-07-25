@@ -1,4 +1,4 @@
-﻿https://github.com/okovtun/SBU_411_WEB.git
+﻿https://github.com/okovtun/SPU_411_WEB.git
 https://www.youtube.com/playlist?list=PLYbntok_0UxA
 
 Спецсимволы:
