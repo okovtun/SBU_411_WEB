@@ -13,6 +13,10 @@ https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements
 
 !!!		Search Engine Optimisation		!!!
 
+https://www.youtube.com/watch?v=CevO8OXxNK0&list=PLeqyOOqxeiIMtYJYdXc28yBuq1sjXm7Mh&index=14
+https://www.youtube.com/watch?v=3rmo6dnmYv8&list=PLeqyOOqxeiIO7GdvnSQDXxNHFkq20J-rf&index=13
+
+
 TODO:
 1. Сверстать таблицу Менделеева;
 
