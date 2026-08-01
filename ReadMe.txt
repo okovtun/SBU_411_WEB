@@ -11,6 +11,8 @@ https://html.spec.whatwg.org/multipage/semantics.html#the-meta-element
 Tags reference:
 https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements
 
+!!!		Search Engine Optimisation		!!!
+
 TODO:
 1. Сверстать таблицу Менделеева;
 

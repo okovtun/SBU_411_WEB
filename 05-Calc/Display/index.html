@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Свойство display — урок</title>
+		<link rel="stylesheet" href="style.css">
+	</head>
+	<body>
+
+		<header class="header">
+			<h1>CSS <span>display</span></h1>
+			<p class="header-sub">Свойство <code>display</code>
+				управляет тем, как элемент показывается на странице и как ведут себя его дети</p>
+		</header>
+
+		<main class="layout">
+
+			<section class="section theory" id="theory">
+				<h2>Теория</h2>
+				<p class="lead">
+					<code>display</code>
+					отвечает сразу на два вопроса. <strong>Внешний тип</strong>
+					(<code>block</code>
+					/ <code>inline</code>) решает, как элемент встраивается в поток страницы.
+					<strong>Внутренний тип</strong>
+					(<code>flex</code>
+					/ <code>grid</code>
+					/ <code>table</code>
+					…)
+					решает, как внутри элемента ложатся его дети.
+					Полная справка — на <a href="https://developer.mozilla.org/ru/docs/Web/CSS/Reference/Properties/display" target="_blank" rel="noopener">MDN</a>.
+				</p>
+
+				<h3 class="group-title">Базовые значения</h3>
+				<div class="cards">
+					<article class="card">
+						<span class="badge" style="background:#64748b">block</span>
+						<h4>Блочный</h4>
+						<p>Занимает всю доступную ширину и начинается с новой строки. Ширина по умолчанию растягивается на весь родитель, высота — по содержимому. Так ведут себя <code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>.</p>
+						<pre><code>div { display: block; }</code></pre>
+						<a class="mdn" href="https://developer.mozilla.org/ru/docs/Web/CSS/Reference/Values/display-outside#block" target="_blank" rel="noopener">MDN</a>
+					</article>
+
+					<article class="card">
+						<span class="badge" style="background:#0ea5e9">inline</span>
+						<h4>Строчный</h4>
+						<p>Встаёт в строку с текстом и соседними элементами — как слово в предложении. Браузер просто игнорирует <code>width</code>
+							и <code>height</code>. Так ведут себя <code>&lt;span&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;em&gt;</code>.</p>
+						<pre><code>span { display: inline; }</code></pre>
+						<a class="mdn" href="https://developer.mozilla.org/ru/docs/Web/CSS/Reference/Values/display-outside#inline" target="_blank" rel="noopener">MDN</a>
+					</article>
+
+					<article class="card">
+						<span class="badge" style="background:#8b5cf6">inline-block</span>
+						<h4>Строчный блок</h4>
+						<p>Стоит в строке, как <code>inline</code>, но размеры, отступы и рамки работают, как у <code>block</code>. Удобен для кнопок и плиток в ряду.</p>
+						<pre><code>.chip { display: inline-block; }</code></pre>
+						<a class="mdn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/display-legacy#inline-block" target="_blank" rel="noopener">MDN<sup>(en)</sup></a>
+					</article>
+
+					<article class="card">
+						<span class="badge" style="background:#ef4444">none</span>
+						<h4>Скрытый</h4>
+						<p>Элемент полностью исчезает со страницы и <strong>не занимает места</strong>
+							— как будто его нет в коде. Не путать с <code>visibility: hidden</code>, которое оставляет пустое место.</p>
+						<pre><code>.popup { display: none; }</code></pre>
+						<a class="mdn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/display-box#none" target="_blank" rel="noopener">MDN<sup>(en)</sup></a>
+					</article>
+				</div>
+
+				<h3 class="group-title">Флексбокс и грид</h3>
+				<div class="cards">
+					<article class="card">
+						<span class="badge" style="background:#f59e0b">flex</span>
+						<h4>Гибкий контейнер</h4>
+						<p>Дети выстраиваются в линию вдоль главной оси и могут гибко менять размер. Отдельная модель раскладки — <em>флексбокс</em>, с целым набором своих свойств.</p>
+						<pre><code>.nav { display: flex;
+       gap: 12px; }</code></pre>
+						<a class="mdn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/display-inside#flex" target="_blank" rel="noopener">MDN<sup>(en)</sup></a>
+					</article>
+
+					<article class="card">
+						<span class="badge" style="background:#f59e0b">inline-flex</span>
+						<h4>Флекс-контейнер в строке</h4>
+						<p>То же самое, что <code>flex</code>, но сам контейнер встраивается в строку, как строчный элемент.</p>
+						<pre><code>.pill { display: inline-flex; }</code></pre>
+						<a class="mdn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/display-legacy#inline-flex" target="_blank" rel="noopener">MDN<sup>(en)</sup></a>
+					</article>
+
+					<article class="card">
+						<span class="badge" style="background:#10b981">grid</span>
+						<h4>Сетка</h4>
+						<p>Дети располагаются по строкам и колонкам. Размеры колонок задаются свойством <code>grid-template-columns</code>. Отдельная модель раскладки — <em>грид</em>.</p>
+						<pre><code>.gallery { display: grid;
+    gap: 8px; }</code></pre>
+						<a class="mdn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/display-inside#grid" target="_blank" rel="noopener">MDN<sup>(en)</sup></a>
+					</article>
+
+					<article class="card">
+						<span class="badge" style="background:#10b981">inline-grid</span>
+						<h4>Сетка в строке</h4>
+						<p>То же самое, что <code>grid</code>, но сам контейнер встраивается в строку.</p>
+						<pre><code>.row { display: inline-grid; }</code></pre>
+						<a class="mdn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/display-legacy#inline-grid" target="_blank" rel="noopener">MDN<sup>(en)</sup></a>
+					</article>
+				</div>
+
+				<h3 class="group-title">Продвинутые — просто знайте, что они есть</h3>
+				<div class="cards">
+					<article class="card">
+						<span class="badge" style="background:#22c55e">flow-root</span>
+						<h4>Изолированный блок</h4>
+						<p>Как <code>block</code>, но создаёт собственный контекст форматирования: «удерживает» плавающие элементы внутри себя и не даёт полям детей вылезать наружу.</p>
+						<pre><code>.group { display: flow-root; }</code></pre>
+						<a class="mdn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/display-inside#flow-root" target="_blank" rel="noopener">MDN<sup>(en)</sup></a>
+					</article>
+
+					<article class="card">
+						<span class="badge" style="background:#ec4899">contents</span>
+						<h4>Прозрачная обёртка</h4>
+						<p>Собственный бокс элемента исчезает, а его дети рендерятся так, будто они дети родителя элемента. Полезно для семантики, но осторожно: с доступностью бывают проблемы.</p>
+						<pre><code>.wrapper { display: contents; }</code></pre>
+						<a class="mdn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/display-box#contents" target="_blank" rel="noopener">MDN<sup>(en)</sup></a>
+					</article>
+
+					<article class="card">
+						<span class="badge" style="background:#14b8a6">table</span>
+						<h4>Табличная раскладка</h4>
+						<p>Заставляет обычные элементы вести себя как таблица, а их детей — как <code>table-row</code>
+							и <code>table-cell</code>. Пригодится, чтобы выровнять элементы по высоте.</p>
+						<pre><code>.row { display: table; }
+.cell { display: table-cell; }</code></pre>
+						<a class="mdn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/display-inside#table" target="_blank" rel="noopener">MDN<sup>(en)</sup></a>
+					</article>
+
+					<article class="card">
+						<span class="badge" style="background:#14b8a6">list-item</span>
+						<h4>Элемент списка</h4>
+						<p>Добавляет маркер списка и делает элемент блочным. Именно так браузер рисует тег <code>&lt;li&gt;</code>
+							по умолчанию.</p>
+						<pre><code>.item { display: list-item; }</code></pre>
+						<a class="mdn" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/display-listitem" target="_blank" rel="noopener">MDN<sup>(en)</sup></a>
+					</article>
+				</div>
+
+				<aside class="note">
+					<strong>Запомните:</strong>
+					у <code>display</code>
+					два измерения — внешнее
+					(как встаёт сам элемент) и внутреннее (как встают дети). Значения <code>flex</code>
+					и
+					<code>grid</code>
+					включают целые модели раскладки, им на MDN посвящены отдельные руководства.
+					А <code>display: none</code>
+					удаляет элемент и из потока, и из дерева доступности —
+					скринридеры его тоже не увидят.
+				</aside>
+			</section>
+
+			<section class="section playground" id="playground">
+				<h2>Песочница</h2>
+				<p class="lead">Нажимайте на пример и смотрите, как меняется блок и его дети.</p>
+
+				<div class="pg-wrap">
+					<div class="controls">
+						<div class="presets">
+							<span class="presets-title">Примеры:</span>
+							<button class="chip" data-preset="block">Блок</button>
+							<button class="chip" data-preset="inline">Строка</button>
+							<button class="chip" data-preset="inline-block">Строка-блок</button>
+							<button class="chip" data-preset="none">Скрыть</button>
+							<button class="chip" data-preset="flex">Флекс</button>
+							<button class="chip" data-preset="grid">Грид</button>
+							<button class="chip" data-preset="table">Таблица</button>
+							<button class="chip" data-preset="flow-root">Изоляция потока</button>
+							<button class="chip" data-preset="contents">Прозрачная обёртка</button>
+						</div>
+
+						<div class="row">
+							<button class="btn" id="reset">Сбросить</button>
+						</div>
+
+						<div class="css-output">
+							<span class="css-title">CSS для блока</span>
+							<pre><code id="css-code"></code></pre>
+							<button class="copy-btn" id="copy">Скопировать</button>
+						</div>
+					</div>
+
+					<div class="preview" id="preview">
+						<div class="stage" id="stage">
+							<div class="sibling">верхний</div>
+							<div class="middle"><span class="sibling side">левый</span><div class="box" id="box"><div class="item">1</div><div class="item">2</div><div class="item">3</div></div><span class="sibling side">правый</span></div>
+							<div class="sibling">нижний</div>
+							<div class="hint-box" id="hint-box" hidden></div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="footer">
+			<p>Урок по CSS <code>display</code>
+				· <code>block · inline · inline-block · none · flex · grid · flow-root · contents · table</code></p>
+		</footer>
+
+		<script src="data.js"></script>
+		<script src="app.js"></script>
+	</body>
+</html>

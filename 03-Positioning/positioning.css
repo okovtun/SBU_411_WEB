@@ -1,0 +1,20 @@
+﻿body
+{
+}
+h1
+{
+	position:sticky;
+	left:0px;
+	top:0px;
+	background-color:Highlight;
+	color:white;
+}
+img
+{
+	position:fixed;
+	left:100px;
+	top:10px;
+	z-index:-1;
+
+	filter:blur(48px);
+}
