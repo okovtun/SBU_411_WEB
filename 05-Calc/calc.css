@@ -76,7 +76,72 @@ body
 		inset -2px -1px 5px 0px #0000BB;
 
 	font-size:22px;
+
+	/*display:inline-flex;
+	justify-content:center;
+	align-items:center;*/
+
 }
+	.control-button div
+	{
+		/*margin-left:-4px;
+		margin-top:-5px;*/
+		position:relative;
+		left:-4px;
+		top:-5px;
+	}
+.close-button div
+{
+	/*margin-left:0px;
+	margin-top: 0px;*/
+	left:-2px;
+	top:-3px;
+}
+.close-button
+{
+	background-color:rgb(220,77,58);
+	box-shadow:inset 2px 1px 7px 0px #FF8888, inset -2px -1px 5px 0px #770000;
+}
+.control-button:hover
+{
+	background-image:linear-gradient(
+		to bottom right, 
+		rgb(189,189,249), 
+		rgb(39,104,249),
+		rgb(149,149,249)
+	);
+}
+.control-button:active
+{
+	background-image:none;
+	background-color:rgb(50,50,200);
+	box-shadow: inset -3px -1px 7px 0px #2288FF, inset 4px 2px 5px 0px #000088;
+}
+.close-button:hover
+{
+	background-image: linear-gradient(
+		to bottom right, 
+		rgb(220, 177, 157),
+		rgb(255, 77, 57),
+		rgb(220, 177, 157)
+	);
+}
+.close-button:active
+{
+	background-image: none;
+	background-color: rgb(220,77,57);
+	box-shadow: inset -3px -1px 7px 0px #FF8888, inset 4px 2px 5px 0px #770000;
+}
+
+.control-button[disabled], .control-button[disabled]:hover, .control-button[disabled]:active
+{
+	background-image:none;
+	color:#BBBBBB;
+	border-color:#BBBBBB;
+	background-color:#2768E8;
+	box-shadow: inset 3px 1px 7px 0px #2288FF, inset -2px -1px 5px 0px #0000BB;
+}
+
 /* //////////////////////////////////////////////////// */
 .client-rect
 {
